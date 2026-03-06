@@ -1,23 +1,387 @@
-<app-preloader/>
-<app-header/>
+<div class="unslate_co--site-inner">
+  <!-- Hero Unfold -->
+  <div
+    class="cover-v1 jarallax"
+    style="background-image: url('assets/portfolio-template/unfold-master/images/cover_bg_2.jpg');"
+    id="home-section"
+  >
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-7 mx-auto text-center">
+          <h1 class="heading gsap-reveal-hero">{{ profile().full_name }}</h1>
+          <h2 class="subheading gsap-reveal-hero">{{ profile().title }}</h2>
+        </div>
+      </div>
+    </div>
 
-<main class="content center-main" >
-  <app-introduction/>
-  <app-about/>
-  <app-facts/>
-  <app-services/>
-  <app-movie/>
-  <app-portfolio/>
-  <app-projet/>
-  <app-resume/>
-  <app-testimonial/>
-  <app-blog/>
-  <app-contact/>
-  <app-footer/>
-</main>
+    <a href="#portfolio-section" class="mouse-wrap smoothscroll">
+      <span class="mouse">
+        <span class="scroll"></span>
+      </span>
+      <span class="mouse-label">Scroll</span>
+    </a>
+  </div>
 
-<!--To Top Link START-->
-<a href="#" class="toTop" id="return-to-top">
-  <i class="fas fa-chevron-up"></i>
-</a>
-<!--To Top Link END-->
+  <!-- Portfolio -->
+  <div class="unslate_co--section" id="portfolio-section">
+    <div class="container">
+      <div class="section-heading-wrap text-center mb-5">
+        <h2 class="heading-h2 text-center divider">
+          <span class="gsap-reveal">Portfolio</span>
+        </h2>
+      </div>
+
+      <div class="portfolio-wrapper">
+        @if (projects().length) {
+          <div id="posts" class="row gutter-isotope-item">
+            @for (project of projects(); track project.id; let i = $index) {
+              <div
+                class="item web col-sm-6 col-md-6 col-lg-4 isotope-mb-2"
+                data-aos="fade-up"
+                [attr.data-aos-delay]="i * 100"
+              >
+                <a
+                  [href]="project.link || '#'"
+                  [attr.target]="project.link ? '_blank' : null"
+                  [attr.rel]="project.link ? 'noopener noreferrer' : null"
+                  class="portfolio-item isotope-item gsap-reveal-img"
+                  [attr.data-id]="project.id"
+                >
+                  <div class="overlay">
+                    <span class="wrap-icon icon-link2"></span>
+                    <div class="portfolio-item-content">
+                      <h3>{{ project.title }}</h3>
+                      <p>
+                        @if (getTechnologies(project).length) {
+                          {{ getTechnologies(project).join(', ') }}
+                        } @else {
+                          Projet
+                        }
+                      </p>
+                    </div>
+                  </div>
+                  @if (project.image) {
+                    <img
+                      [src]="project.image"
+                      class="lazyload img-fluid"
+                      [alt]="project.title"
+                    />
+                  } @else {
+                    <img
+                      src="assets/portfolio-template/unfold-master/images/work_1_md.jpg"
+                      class="lazyload img-fluid"
+                      alt="Projet"
+                    />
+                  }
+                </a>
+              </div>
+            }
+          </div>
+        } @else {
+          <p class="text-center text-muted">
+            Aucun projet pour le moment. Ajoutez-en depuis l’admin Django.
+          </p>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="unslate_co--section" id="about-section">
+    <div class="container">
+      <div class="section-heading-wrap text-center mb-5">
+        <h2 class="heading-h2 text-center divider">
+          <span class="gsap-reveal">À propos de moi</span>
+        </h2>
+        <span class="gsap-reveal">
+          <img
+            src="assets/portfolio-template/unfold-master/images/divider.png"
+            alt="divider"
+            width="76"
+          />
+        </span>
+      </div>
+
+      <div class="row mt-5 justify-content-between">
+        <div class="col-lg-7 mb-5 mb-lg-0">
+          <figure class="dotted-bg gsap-reveal-img" data-aos="fade-right">
+            @if (photoUrl()) {
+              <img
+                [src]="photoUrl()"
+                alt="À propos"
+                class="img-fluid"
+              />
+            } @else {
+              <img
+                src="assets/portfolio-template/unfold-master/images/about_me_pic2.jpg"
+                alt="À propos"
+                class="img-fluid"
+              />
+            }
+          </figure>
+        </div>
+        <div class="col-lg-4 pr-lg-5" data-aos="fade-left" data-aos-delay="200">
+          <h3 class="mb-4 heading-h3">
+            <span class="gsap-reveal">{{ profile().full_name }}</span>
+          </h3>
+          <p class="lead gsap-reveal">{{ profile().about_me }}</p>
+          <p class="mb-3 gsap-reveal">
+            <strong>Email :</strong>
+            <a [href]="'mailto:' + profile().email">{{ profile().email }}</a>
+          </p>
+          @if (profile().phone) {
+            <p class="mb-3 gsap-reveal">
+              <strong>Téléphone :</strong>
+              <a [href]="'tel:' + profile().phone">{{ profile().phone }}</a>
+            </p>
+          }
+          <p class="gsap-reveal">
+            @if (profile().github_url) {
+              <a
+                [href]="profile().github_url"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-outline-pill btn-custom-light mr-2"
+                >GitHub</a
+              >
+            }
+            @if (profile().linkedin_url) {
+              <a
+                [href]="profile().linkedin_url"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-outline-pill btn-custom-light"
+                >LinkedIn</a
+              >
+            }
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="unslate_co--section section-counter" id="skills-section">
+    <div class="container">
+      <div class="section-heading-wrap text-center mb-5">
+        <h2 class="heading-h2 text-center divider">
+          <span class="gsap-reveal">Mes Compétences</span>
+        </h2>
+        <span class="gsap-reveal">
+          <img
+            src="assets/portfolio-template/unfold-master/images/divider.png"
+            alt="divider"
+            width="76"
+          />
+        </span>
+      </div>
+
+      @if (skills().length) {
+        <div class="row pt-5">
+          @for (skill of skills(); track skill.id; let i = $index) {
+            <div
+              class="col-12 col-sm-6 col-lg-4 mb-4"
+              data-aos="fade-up"
+              [attr.data-aos-delay]="i * 100"
+            >
+              <div class="skill-item gsap-reveal">
+                <div class="skill-header">
+                  <span class="skill-name">{{ skill.name }}</span>
+                  <span class="skill-percent">{{ skill.percentage }}%</span>
+                </div>
+                <div class="skill-bar">
+                  <div
+                    class="skill-bar-fill"
+                    [style.width.%]="skill.percentage"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="text-center text-muted">
+          Aucune compétence pour le moment. Ajoutez-en depuis l'admin Django.
+        </p>
+      }
+    </div>
+  </div>
+
+  <!-- Mes Services -->
+  <div class="unslate_co--section" id="services-section">
+    <div class="container">
+      <div class="section-heading-wrap text-center mb-5">
+        <h2 class="heading-h2 text-center divider">
+          <span class="gsap-reveal">Mes Services</span>
+        </h2>
+        <span class="gsap-reveal">
+          <img
+            src="assets/portfolio-template/unfold-master/images/divider.png"
+            alt="divider"
+            width="76"
+          />
+        </span>
+      </div>
+
+      <div class="row">
+        @for (svc of services(); track svc.id) {
+          <div class="col-sm-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" [attr.data-aos-delay]="$index * 100">
+            <div class="media-v1">
+              <div class="icon-wrap">
+                @if (svc.icon) {
+                  <img [src]="svc.icon" alt="" width="48" height="48" style="object-fit:contain;" />
+                } @else if (svc.icon_class) {
+                  <span [class]="svc.icon_class"></span>
+                } @else {
+                  <span class="icon-laptop2"></span>
+                }
+              </div>
+              <div class="body-wrap">
+                <h3>{{ svc.name }}</h3>
+                <p>{{ svc.details }}</p>
+              </div>
+            </div>
+          </div>
+        } @empty {
+          <div class="col-sm-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="0">
+            <div class="media-v1">
+              <div class="icon-wrap"><span class="icon-laptop2"></span></div>
+              <div class="body-wrap">
+                <h3>Développement Web</h3>
+                <p>Création d'applications web modernes avec Angular, Django et d'autres technologies full-stack.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="media-v1">
+              <div class="icon-wrap"><span class="icon-phone2"></span></div>
+              <div class="body-wrap">
+                <h3>Développement Mobile</h3>
+                <p>Conception d'applications mobiles performantes avec Flutter pour Android et iOS.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="media-v1">
+              <div class="icon-wrap"><span class="icon-lightbulb"></span></div>
+              <div class="body-wrap">
+                <h3>Conception &amp; Innovation</h3>
+                <p>Solutions mêlant IA et systèmes intelligents pour des projets modernes et performants.</p>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="unslate_co--section" id="contact-section">
+    <div class="container">
+      <div class="section-heading-wrap text-center mb-5">
+        <h2 class="heading-h2 text-center divider">
+          <span class="gsap-reveal">Contact</span>
+        </h2>
+        <span class="gsap-reveal">
+          <img
+            src="assets/portfolio-template/unfold-master/images/divider.png"
+            alt="divider"
+            width="76"
+          />
+        </span>
+      </div>
+
+      <div class="row justify-content-between">
+        <div class="col-md-6">
+          @if (contactSent()) {
+            <p class="contact-success">
+              Message envoyé avec succès. Je vous recontacterai rapidement.
+            </p>
+          } @else {
+            <form class="form-outline-style-v1" (ngSubmit)="submitContact()">
+              @if (contactError(); as err) {
+                <p class="form-error">{{ err }}</p>
+              }
+              <div class="form-group row mb-0">
+                <div class="col-lg-6 form-group gsap-reveal">
+                  <label for="name">Nom complet *</label>
+                  <input
+                    id="name"
+                    name="full_name"
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="formModel.full_name"
+                    required
+                  />
+                </div>
+                <div class="col-lg-6 form-group gsap-reveal">
+                  <label for="email">Email *</label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    class="form-control"
+                    [(ngModel)]="formModel.email"
+                    required
+                  />
+                </div>
+                <div class="col-lg-12 form-group gsap-reveal">
+                  <label for="object">Objet</label>
+                  <input
+                    id="object"
+                    name="object"
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="formModel.object"
+                  />
+                </div>
+                <div class="col-lg-12 form-group gsap-reveal">
+                  <label for="message">Message *</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    cols="30"
+                    rows="7"
+                    class="form-control"
+                    [(ngModel)]="formModel.message"
+                    required
+                  ></textarea>
+                </div>
+              </div>
+              <div class="form-group row gsap-reveal">
+                <div class="col-md-12 d-flex align-items-center">
+                  <button
+                    type="submit"
+                    class="btn btn-outline-pill btn-custom-light mr-3"
+                    [disabled]="contactLoading()"
+                  >
+                    {{ contactLoading() ? 'Envoi...' : 'Envoyer' }}
+                  </button>
+                </div>
+              </div>
+            </form>
+          }
+        </div>
+
+        <div class="col-md-4">
+          <div class="contact-info-v1">
+            <div class="gsap-reveal d-block">
+              <span class="d-block contact-info-label">Email</span>
+              <a [href]="'mailto:' + profile().email" class="contact-info-val">
+                {{ profile().email }}
+              </a>
+            </div>
+            @if (profile().phone) {
+              <div class="gsap-reveal d-block">
+                <span class="d-block contact-info-label">Téléphone</span>
+                <a [href]="'tel:' + profile().phone" class="contact-info-val">
+                  {{ profile().phone }}
+                </a>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

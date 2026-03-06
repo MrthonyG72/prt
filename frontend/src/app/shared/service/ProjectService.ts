@@ -1,16 +1,16 @@
-import { inject } from '@angular/core/primitives/di';
-import { IProject } from './../models/IProject';
-import { BaseService } from '../base/BaseService';
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { IProject } from '../models/IProject';
 
-@Injectable({
-    providedIn: "root"
-})
+@Injectable({ providedIn: 'root' })
 export class ProjectService {
+  private apiUrl = `${environment.apiUrl}/projects/`;
 
-    private baseService = inject(BaseService);
-    
-    getAllProjectByUserId(id:number): IProject[]{
-        return [] as IProject[]
-    }
+  constructor(private http: HttpClient) {}
+
+  getProjects(): Observable<IProject[]> {
+    return this.http.get<IProject[]>(this.apiUrl);
+  }
 }

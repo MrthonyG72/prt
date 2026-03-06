@@ -1,8 +1,68 @@
 from rest_framework import serializers
-from .models import Project, Experience, Service, PriseDeContact, SocialNetwork, Location
+from .models import (
+    Profile,
+    Skill,
+    Project,
+    Experience,
+    Service,
+    PriseDeContact,
+    SocialNetwork,
+    Location,
+)
+
+
+class AbsoluteImageField(serializers.ImageField):
+    """Retourne l'URL absolue pour les fichiers uploadés."""
+    def to_representation(self, value):
+        if not value:
+            return None
+        request = self.context.get('request')
+        if request:
+            return request.build_absolute_uri(value.url)
+        return value.url
+
+
+class AbsoluteFileField(serializers.FileField):
+    def to_representation(self, value):
+        if not value:
+            return None
+        request = self.context.get('request')
+        if request:
+            return request.build_absolute_uri(value.url)
+        return value.url
+
+
+class ProfileSerializer(serializers.ModelSerializer):
+    photo = AbsoluteImageField(read_only=True)
+    cv_file = AbsoluteFileField(read_only=True)
+
+    class Meta:
+        model = Profile
+        fields = [
+            "id",
+            "full_name",
+            "title",
+            "email",
+            "phone",
+            "about_me",
+            "cv_file",
+            "cv_url",
+            "github_url",
+            "linkedin_url",
+            "photo",
+        ]
+        read_only_fields = ["id"]
+
+
+class SkillSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Skill
+        fields = ["id", "name", "percentage", "order"]
 
 
 class ProjectSerializer(serializers.ModelSerializer):
+    image = AbsoluteImageField(read_only=True)
+
     class Meta:
         model = Project
         fields = [
@@ -12,6 +72,8 @@ class ProjectSerializer(serializers.ModelSerializer):
             "title",
             "image",
             "link",
+            "technologies",
+            "order",
         ]
 
 
@@ -21,25 +83,29 @@ class ExperienceSerializer(serializers.ModelSerializer):
         fields = [
             "id",
             "user",
+            "start_date",
+            "end_date",
             "role",
-            "nom_entreprise",
-            "date_debut",
-            "date_fin",
+            "company_name",
             "description",
-            "type_de_contrat",
+            "contract_type",
         ]
 
 
 class ServiceSerializer(serializers.ModelSerializer):
+    icon = AbsoluteImageField(read_only=True)
+
     class Meta:
         model = Service
         fields = [
             "id",
             "user",
-            "nom",
+            "name",
             "details",
-            "type_de_service",
-            "outils",
+            "service_type",
+            "tools",
+            "icon",
+            "icon_class",
         ]
 
 
@@ -49,23 +115,23 @@ class PriseDeContactSerializer(serializers.ModelSerializer):
         fields = [
             "id",
             "user",
-            "nom_complet",
-            "objet",
+            "full_name",
+            "object",
             "email",
             "message",
-            "date_creation",
+            "creation_date",
         ]
-        read_only_fields = ["date_creation"]
+        read_only_fields = ["creation_date"]
 
 
-class ReseauSocialSerializer(serializers.ModelSerializer):
+class SocialNetworkSerializer(serializers.ModelSerializer):
     class Meta:
-        model = ReseauSocial
+        model = SocialNetwork
         fields = [
             "id",
-            "user", 
-            "nom_platforme",
-            "lien",
+            "user",
+            "platform_name",
+            "link",
         ]
 
 

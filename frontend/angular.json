@@ -32,6 +32,8 @@
               "src/assets"
             ],
             "styles": [
+              "src/assets/portfolio-template/unfold-master/css/vendor/bootstrap.min.css",
+              "src/assets/portfolio-template/unfold-master/css/style.css",
               "src/styles.scss"
             ]
           },
